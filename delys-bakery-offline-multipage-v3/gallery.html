@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="color-scheme" content="dark"/>
+  <title>Delys Bakery — Galería</title>
+  <link rel="icon" href="assets/img/favicon.png"/>
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-circle.png" alt="Delys Bakery logo"/>
+          <div class="t">
+            <b>Delys Bakery</b>
+            <span>Repostería</span>
+          </div>
+        </a>
+
+        <nav class="links">
+          <a class="" href="index.html">Inicio</a>
+<a class="" href="catalog.html">Catálogo</a>
+<a class="active" href="gallery.html">Galería</a>
+<a class="" href="cart.html">Carrito <span id="navCartBadge" class="badge">0</span></a>
+<a class="" href="contact.html">Contacto</a>
+          <a class="" href="admin.html">Admin</a>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 7h14M5 12h14M5 17h14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu">
+        <a class="" href="index.html">Inicio</a>
+<a class="" href="catalog.html">Catálogo</a>
+<a class="active" href="gallery.html">Galería</a>
+<a class="" href="cart.html">Carrito <span id="navCartBadgeM" class="badge">0</span></a>
+<a class="" href="contact.html">Contacto</a>
+<a class="" href="admin.html">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+<section class="section">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:end; gap:12px; flex-wrap:wrap">
+      <div>
+        <h2 class="cardTitle" style="margin:0">Galería</h2>
+        <p class="p" style="margin:6px 0 0">Ideas reales, pedidos reales. (Se alimenta de las imágenes de los productos.)</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi" id="kpiImgs">0 fotos</div>
+      </div>
+    </div>
+
+    <div id="ggrid" class="grid3" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<div class="modalBack" id="lightbox">
+  <div class="modal">
+    <div class="modalTop">
+      <b id="lbTitle">Foto</b>
+      <button class="btn" id="lbClose">Cerrar</button>
+    </div>
+    <img id="lbImg" src="" alt=""/>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Delys Bakery — Hecho para abrir en celular, laptop y cualquier navegador.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="color-scheme" content="dark"/>
+  <title>Delys Bakery — Admin</title>
+  <link rel="icon" href="assets/img/favicon.png"/>
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-circle.png" alt="Delys Bakery logo"/>
+          <div class="t">
+            <b>Delys Bakery</b>
+            <span>Repostería</span>
+          </div>
+        </a>
+
+        <nav class="links">
+          <a class="" href="index.html">Inicio</a>
+<a class="" href="catalog.html">Catálogo</a>
+<a class="" href="gallery.html">Galería</a>
+<a class="" href="cart.html">Carrito <span id="navCartBadge" class="badge">0</span></a>
+<a class="" href="contact.html">Contacto</a>
+          <a class="active" href="admin.html">Admin</a>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 7h14M5 12h14M5 17h14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu">
+        <a class="" href="index.html">Inicio</a>
+<a class="" href="catalog.html">Catálogo</a>
+<a class="" href="gallery.html">Galería</a>
+<a class="" href="cart.html">Carrito <span id="navCartBadgeM" class="badge">0</span></a>
+<a class="" href="contact.html">Contacto</a>
+<a class="active" href="admin.html">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+<section class="section">
+  <div class="container">
+
+    <div id="loginWrap" class="card">
+      <div class="cardInner">
+        <h2 class="cardTitle" style="margin:0 0 8px">Admin</h2>
+        <p class="p" style="margin:0 0 12px">PIN simple para editar catálogo y contacto. (PIN: <b>1234</b>)</p>
+        <div class="form" style="max-width:360px">
+          <label>PIN</label>
+          <input id="pin" placeholder="1234" inputmode="numeric"/>
+          <div style="margin-top:12px">
+            <button class="btn btnPrimary" id="loginBtn">Entrar</button>
+            <a class="btn" href="index.html">Volver</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminWrap" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:end; gap:12px; flex-wrap:wrap">
+        <div>
+          <h2 class="cardTitle" style="margin:0">Panel</h2>
+          <p class="p" style="margin:6px 0 0">Edita productos, precios, imágenes, destacados y links. Se guarda en este navegador (localStorage).</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn btnDanger" id="resetBtn">Reset todo</button>
+          <button class="btn" id="logoutBtn">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="grid3" style="grid-template-columns: 1fr 1fr 1fr; gap:14px; margin-top:14px">
+        <div class="panel" style="grid-column: 1 / -1">
+          <div class="cardTitle" style="margin:0 0 10px">Ajustes</div>
+          <div class="form" style="display:grid; grid-template-columns: 1fr 1fr; gap:12px">
+            <div>
+              <label>WhatsApp (solo números + código país)</label>
+              <input id="waPhone" placeholder="1829..." />
+            </div>
+            <div>
+              <label>Instagram URL</label>
+              <input id="igUrl" placeholder="https://instagram.com/..." />
+            </div>
+            <div style="grid-column: 1 / -1">
+              <label>Línea de ubicación (footer contacto)</label>
+              <input id="cityLine" placeholder="Pedidos por WhatsApp · Santo Domingo, D.N." />
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn btnPrimary" id="saveSettingsBtn">Guardar ajustes</button>
+          </div>
+        </div>
+
+        <div class="panel" style="grid-column: 1 / -1">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+            <div>
+              <div class="cardTitle" style="margin:0">Productos</div>
+              <div class="small">Tip: “Consultar” sirve para servicios como catering.</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <button class="btn" id="addProductBtn">+ Agregar</button>
+              <button class="btn btnPrimary" id="saveProductsBtn">Guardar productos</button>
+            </div>
+          </div>
+
+          <div class="notice" style="margin:12px 0">
+            Subir imagen propia: pon el <b># de fila</b> y carga un archivo (se guardará en el navegador como base64).
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center">
+            <input id="imgUploadIdx" class="btn" style="padding:10px 12px; width:110px" placeholder="# fila" inputmode="numeric"/>
+            <input id="imgFile" type="file" accept="image/*" class="hidden"/>
+            <button class="btn" id="imgUploadBtn">Cargar imagen para esa fila</button>
+          </div>
+
+          <div style="margin-top:12px; overflow:auto">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Precio</th>
+                  <th>Etiqueta</th>
+                  <th>Categoría</th>
+                  <th>Imagen</th>
+                  <th>Descripción</th>
+                  <th>Destacado</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ptbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Delys Bakery — Hecho para abrir en celular, laptop y cualquier navegador.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

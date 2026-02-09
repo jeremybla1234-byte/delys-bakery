@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="color-scheme" content="dark"/>
+  <title>Delys Bakery — Inicio</title>
+  <link rel="icon" href="assets/img/favicon.png"/>
+  <link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo-circle.png" alt="Delys Bakery logo"/>
+          <div class="t">
+            <b>Delys Bakery</b>
+            <span>Repostería</span>
+          </div>
+        </a>
+
+        <nav class="links">
+          <a class="active" href="index.html">Inicio</a>
+<a class="" href="catalog.html">Catálogo</a>
+<a class="" href="gallery.html">Galería</a>
+<a class="" href="cart.html">Carrito <span id="navCartBadge" class="badge">0</span></a>
+<a class="" href="contact.html">Contacto</a>
+          <a class="" href="admin.html">Admin</a>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M5 7h14M5 12h14M5 17h14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu">
+        <a class="active" href="index.html">Inicio</a>
+<a class="" href="catalog.html">Catálogo</a>
+<a class="" href="gallery.html">Galería</a>
+<a class="" href="cart.html">Carrito <span id="navCartBadgeM" class="badge">0</span></a>
+<a class="" href="contact.html">Contacto</a>
+<a class="" href="admin.html">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+<section class="section">
+  <div class="container">
+    <div class="heroGrid">
+      <div class="card heroLeft">
+        <div class="cardInner">
+          <div class="heroLogoBox">
+            <img src="assets/img/logo.png" alt="Logo Delys Bakery"/>
+          </div>
+
+          <h1 class="h1">Postres hechos con detalle.</h1>
+          <p class="p">Catálogo, carrito y pedido por WhatsApp en un solo lugar. Funciona en celular, laptop y cualquier navegador (offline).</p>
+
+          <div class="actions">
+            <a class="btn btnPrimary" href="catalog.html">Ver catálogo</a>
+            <a class="btn" href="contact.html">Contactar</a>
+            <a class="btn" href="admin.html">Admin</a>
+          </div>
+
+          <div class="pills">
+            <span class="pill">Pedidos personalizados</span>
+            <span class="pill">Entregas según coordinación</span>
+            <span class="pill">Pago contra entrega / transferencia</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card heroRight">
+        <img class="heroImg" src="assets/img/hero-cookie-mix.png" alt="Cookie Pizza mix"/>
+        <div class="heroCap">Favorito del público: Cookie Pizza Mix</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex; justify-content:space-between; align-items:end; gap:12px; flex-wrap:wrap">
+      <div>
+        <div class="cardTitle">Destacados</div>
+        <div class="cardSub">Lo más pedido. Puedes cambiar “destacados” en Admin.</div>
+      </div>
+      <a class="btn" href="catalog.html">Ver todo</a>
+    </div>
+
+    <div id="featuredGrid" class="grid3" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card">
+      <div class="cardInner">
+        <div class="cardTitle">¿Cómo pedir?</div>
+        <div class="cardSub">Rápido y simple:</div>
+        <ol style="margin:0; padding-left:18px; color:rgba(255,255,255,.82); font-size:13px; line-height:1.7">
+          <li>Elige tus productos en el catálogo y agrégalos al carrito.</li>
+          <li>En el carrito, completa tus datos (nombre, entrega, dirección).</li>
+          <li>Se genera el mensaje y lo envías por WhatsApp.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      © <span id="year"></span> Delys Bakery — Hecho para abrir en celular, laptop y cualquier navegador.
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/index.js"></script>
+</body>
+</html>
